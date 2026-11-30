@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" />
-<link rel="stylesheet" href="home.css?v=20261130" />
+<link rel="stylesheet" href="home.css?v=20261130-2" />
 <script defer src="work-exhibits.js?v=20261017-drivethru"></script>
 </head>
 <body>
@@ -107,19 +107,25 @@
     var used = {}; d.work.groups.forEach(function (g) { g.cases.forEach(function (c) { (c.tags || []).forEach(function (t) { used[t] = true; }); }); });
     CORE.forEach(function (t) { if (used[t]) $('skills').appendChild(el('span', 'chip', t)); });
     $('edu').appendChild(el('b', '', ed.school)); $('edu').appendChild(el('span', '', ed.degree + ' · ' + ed.years));
-    d.work.groups.forEach(function (g) { g.cases.forEach(function (c) { $('main').appendChild(tile(c, g.title)); }); });
+    // One heading and one grid per group (Experience, Projects).
+    d.work.groups.forEach(function (g) {
+      var sec = el('section'); var h = el('div', 'group-h'); h.appendChild(el('h2', '', g.title)); h.appendChild(el('span', '', g.cases.length + ''));
+      sec.appendChild(h); var grid = el('div', 'grid');
+      g.cases.forEach(function (c) { grid.appendChild(tile(c)); });
+      sec.appendChild(grid); $('main').appendChild(sec);
+    });
     sync();
   }
 
-  function tile(c, kind) {
+  function tile(c) {
     var b = el('button', 'box tile'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
     var ex = (window.workExhibits || {})[c.id];
     if (ex && ex.src && ex.type !== 'video') { var im = el('img', 'thumb'); im.src = ex.src; im.alt = ''; b.appendChild(im); }
     else b.appendChild(el('span', 'thumb none', ex && ex.type === 'video' ? '▶ Demo video' : ''));
     var inn = el('span', 'tile-in');
-    inn.appendChild(el('span', 'kind', kind + ' · ' + c.period));
+    inn.appendChild(el('span', 'kind', [c.org, c.period].filter(Boolean).join(' · ')));
     inn.appendChild(el('span', 'tile-title', c.title));
-    if (c.highlight) { var r = el('span', 'tile-result'); r.appendChild(el('b', '', c.highlight)); r.appendChild(document.createTextNode(c.highlightLabel || '')); inn.appendChild(r); }
+    if (c.highlight) { var r = el('span', 'tile-result'); r.appendChild(el('b', '', c.highlight)); r.appendChild(el('span', '', c.highlightLabel || '')); inn.appendChild(r); }
     var ch = el('span', 'chips'); (c.tags || []).forEach(function (t) { ch.appendChild(el('span', 'chip', t)); }); inn.appendChild(ch);
     b.appendChild(inn);
     cases[c.id] = { c: c, ex: ex };

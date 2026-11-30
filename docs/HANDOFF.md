@@ -1,5 +1,11 @@
 # Portfolio page-turn handoff — 2026-09-16
 
+## 2026-11-30 — Home page readability: grouped rows, text first
+
+- User: hard to read with all cards at once. index.html now renders one heading + grid per group (Experience 3, Projects 4). home.css: text above a smaller picture strip (38% of the tile, whole picture, own ratio); title 17px; the highlight figure 22px on its own line with its label on up to two lines (no longer cut to one); tile label is org · period; About 14px.
+- Checked on the live page at 1440x900 by applying the same CSS/DOM changes in the browser pane: no page scroll, no tile column overflow, no clipped tile text.
+- Tests 15/15. Committed on main; not pushed.
+
 ## 2026-11-30 — The card page is the home page; the old page is classic.html
 
 - dist/index.html is now the card page (was portfolio-preview.html; its CSS is now dist/home.css). The previous home page (ocean, page-turn rooms) moved to dist/classic.html: kept and served, noindex, not linked, no analytics.

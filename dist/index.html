@@ -22,15 +22,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" />
-<link rel="stylesheet" href="home.css?v=20261130-2" />
+<link rel="stylesheet" href="home.css?v=20261130-3" />
 <script defer src="work-exhibits.js?v=20261017-drivethru"></script>
 </head>
 <body>
-<header class="top">
-  <div class="top-in">
-    <a class="brand" href="#" id="brand"></a>
-  </div>
-</header>
 <div class="page">
   <aside class="side">
     <div class="box profile">
@@ -38,6 +33,7 @@
         <img class="avatar" id="avatar" alt="" />
         <div><h1 class="name" id="name"></h1><p class="title" id="title"></p></div>
       </div>
+      <p class="pitch" id="pitch"></p>
       <div class="links" id="contact"></div>
       <section class="about" aria-labelledby="about-l"><p class="label" id="about-l">About</p><div id="about"></div></section>
       <section aria-labelledby="skills-l"><p class="label" id="skills-l">Skills</p><div class="chips" id="skills"></div></section>
@@ -93,10 +89,12 @@
   function render(d) {
     var ab = d.about, ed = ab.education;
     document.title = d.meta.title;
-    $('brand').textContent = d.hero.name;
     $('avatar').src = 'jiung-moon-700.jpg'; $('avatar').alt = ab.portrait.alt;
     $('name').textContent = d.hero.name;
     $('title').textContent = d.hero.copyLines.join(' ');
+    // meta.description reads "<name> turns business questions into ..."; shown without the name.
+    var pitch = d.meta.description.replace(d.hero.name + ' ', '');
+    $('pitch').textContent = pitch.charAt(0).toUpperCase() + pitch.slice(1);
     d.contact.links.forEach(function (l) {
       var a = el('a'); a.href = l.href; a.setAttribute('aria-label', l.label); a.title = l.label;
       if (/^https?:/.test(l.href)) { a.target = '_blank'; a.rel = 'noopener'; }
@@ -110,7 +108,7 @@
     // One heading and one grid per group (Experience, Projects).
     d.work.groups.forEach(function (g) {
       var sec = el('section'); var h = el('div', 'group-h'); h.appendChild(el('h2', '', g.title)); h.appendChild(el('span', '', g.cases.length + ''));
-      sec.appendChild(h); var grid = el('div', 'grid');
+      sec.appendChild(h); var grid = el('div', 'grid'); grid.style.setProperty('--cols', Math.min(g.cases.length, 4));
       g.cases.forEach(function (c) { grid.appendChild(tile(c)); });
       sec.appendChild(grid); $('main').appendChild(sec);
     });
@@ -127,6 +125,7 @@
     inn.appendChild(el('span', 'tile-title', c.title));
     if (c.highlight) { var r = el('span', 'tile-result'); r.appendChild(el('b', '', c.highlight)); r.appendChild(el('span', '', c.highlightLabel || '')); inn.appendChild(r); }
     var ch = el('span', 'chips'); (c.tags || []).forEach(function (t) { ch.appendChild(el('span', 'chip', t)); }); inn.appendChild(ch);
+    inn.appendChild(el('span', 'view', 'View case →'));
     b.appendChild(inn);
     cases[c.id] = { c: c, ex: ex };
     b.addEventListener('click', function () {

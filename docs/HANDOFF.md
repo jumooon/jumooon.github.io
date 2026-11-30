@@ -1,5 +1,15 @@
 # Portfolio page-turn handoff — 2026-09-16
 
+## 2026-11-30 — Home page: headline, no top bar, full rows, "View case"
+
+- Profile card: a one-line headline under the name, from meta.description without the name ("Turns business questions into structured analysis and clear answers.").
+- The top bar is gone (it only repeated the name); --top is 0.
+- On screens 1200px and wider each group has one column per case (at most 4), so Experience (3) fills its row.
+- Each tile ends with "View case →".
+- Shorter screens (max-height 820px) get a tighter profile card.
+- Checked on the live page in the browser pane with the same CSS/DOM: 1440x900 and 1280x760, no page scroll, no tile column or profile overflow, no clipped tile text.
+- Tests 15/15. Committed on main; not pushed.
+
 ## 2026-11-30 — Home page readability: grouped rows, text first
 
 - User: hard to read with all cards at once. index.html now renders one heading + grid per group (Experience 3, Projects 4). home.css: text above a smaller picture strip (38% of the tile, whole picture, own ratio); title 17px; the highlight figure 22px on its own line with its label on up to two lines (no longer cut to one); tile label is org · period; About 14px.

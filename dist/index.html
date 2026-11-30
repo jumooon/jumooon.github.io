@@ -89,7 +89,7 @@
   function render(d) {
     var ab = d.about, ed = ab.education;
     document.title = d.meta.title;
-    $('avatar').src = 'jiung-moon-700.jpg'; $('avatar').alt = ab.portrait.alt;
+    $('avatar').src = 'jiung-moon-face.jpg'; // head-and-shoulders crop of jiung-moon.jpg, 320px $('avatar').alt = ab.portrait.alt;
     $('name').textContent = d.hero.name;
     $('title').textContent = d.hero.copyLines.join(' ');
     // The one-line headline under the name (content.json hero.pitch).

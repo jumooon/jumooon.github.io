@@ -1,5 +1,10 @@
 # Portfolio page-turn handoff — 2026-09-16
 
+## 2026-11-30 — Profile photo: a head-and-shoulders crop
+
+- The 64px avatar used the full-length graduation photo, so the face was a dot. New dist/jiung-moon-face.jpg (+ .webp, not used yet): 320x320, cropped from jiung-moon.jpg at (930, 226, 1468, 765), Lanczos, q88. index.html uses it; the original photos are unchanged.
+- Committed on main; not pushed.
+
 ## 2026-11-30 — Home page: headline, no top bar, full rows, "View case"
 
 - Profile card: a one-line headline under the name, from content.json hero.pitch (user's line: "I see data analysis as risk management."). meta.description is unchanged.

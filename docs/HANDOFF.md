@@ -1,5 +1,19 @@
 # Portfolio page-turn handoff — 2026-09-16
 
+## 2026-11-30 — The card page is the home page; the old page is classic.html
+
+- dist/index.html is now the card page (was portfolio-preview.html; its CSS is now dist/home.css). The previous home page (ocean, page-turn rooms) moved to dist/classic.html: kept and served, noindex, not linked, no analytics.
+- Cases have addresses again: a tile opens the dialog at #work/<id> (pushState); closing goes back, so Back closes it; #work/<id> in a link opens that case on load. The previous site's case links keep working.
+- Analytics (user's choices): index.html loads analytics.js (?v=20261130-home); classic.html does not.
+  - page_view: / once per visit (back to / after a case updates page_location only), plus /work/<id> per opened case.
+  - open_original: the dialog's original links carry class original-link.
+  - contact_click: the profile's icon row has id="contact".
+  - room_scroll: also counts scrolling in the case dialog (.case-in).
+  - GA settings unchanged.
+- Checked in the browser pane on jiungmoon.com with GA stubbed (dataLayer only): page_view / once; /work/investment, /work/environment, /work/research; open_original {investment, tableau, link}; contact_click {email}; room_scroll 25/50/75/100 in a case; Back and the close button both return to / without a second home page_view; a #work/research address opens that case.
+- Tests: assets.test reads index.html and classic.html; contact-sun.test checks classic.html. 15/15.
+- Committed on branch portfolio-home; not pushed (pushing is blocked from this session).
+
 ## 2026-11-30 — Card-grid portfolio preview (not on the live page)
 
 - Direction the user chose: the datascienceportfol.io profile layout, with every project as a card, fitted to one desktop screen. Live index.html is unchanged.

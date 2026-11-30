@@ -2,6 +2,10 @@
 
    What is sent (and what each answers):
    - page_view per room: /, /work, /work/<case>, /method, /about, /contact.
+     Since 2026-11-30 the home page (index.html) has no rooms: it is / plus one
+     /work/<case> per opened case. Home (/) is counted once per visit: coming
+     back to it after closing a case updates the page location without a new
+     page_view. (classic.html, the previous page, no longer loads this file.)
      Which rooms and projects are looked at. GA's default page_location drops
      the #fragment, so the room is given as the path, and the config's
      page_location is updated with it, so engagement time and the events below
@@ -13,7 +17,8 @@
    - contact_click {method: email | linkedin | github | other}: the visitor went
      to make contact. The one to mark as a key event.
    - room_scroll {percent: 25 | 50 | 75 | 100}: how far each room or case study
-     was read, once per threshold per visit to that room. (GA's own scroll
+     was read, once per threshold per visit to that room. On the home page this
+     is the case dialog (.case-in), the one part that scrolls far. (GA's own scroll
      event cannot see this: each room scrolls inside itself, not the window.)
 
    In GA:
@@ -59,7 +64,7 @@
     return { route, path: '/' + route.map(encodeURIComponent).join('/') };
   }
 
-  let configured = false, lastPath = null, reached = new Set(), settleUntil = 0;
+  let configured = false, lastPath = null, reached = new Set(), settleUntil = 0, homeSeen = false;
   function track() {
     const { route, path } = current();
     if (path === lastPath) return;
@@ -75,6 +80,9 @@
     };
     gtag('config', GA_ID, configured ? { ...page, update: true } : { ...page, send_page_view: false });
     configured = true;
+    // Home is counted once per visit (back to it after a case: location only).
+    if (path === '/' && homeSeen) return;
+    if (path === '/') homeSeen = true;
     gtag('event', 'page_view', page);
   }
   // pushState/replaceState fire no event of their own; popstate covers back/forward.
@@ -141,7 +149,7 @@
   let pending = 0;
   document.addEventListener('scroll', e => {
     const box = e.target;
-    if (pending || !(box instanceof Element) || !box.matches('#book > section, #book > footer')) return;
+    if (pending || !(box instanceof Element) || !box.matches('#book > section, #book > footer, .case-in')) return;
     pending = requestAnimationFrame(() => {
       pending = 0;
       const top = box.scrollTop, before = lastTop.has(box) ? lastTop.get(box) : 0;

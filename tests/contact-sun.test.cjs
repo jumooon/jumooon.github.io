@@ -96,11 +96,12 @@ assert.ok(/sun:changed.*cache\.delete\(ids\.indexOf\('contact'\)\)/.test(read('b
 ['sun-times:update', 'pageshow'].forEach(n => assert.ok(winListeners[n] && winListeners[n].length, 'redraws on ' + n));
 
 // ---- "Let's talk." is gone everywhere ------------------------------------------
-['index.html', 'content.js', 'content.json'].forEach(f => {
+// The sun block belongs to the previous page, now classic.html (2026-11-30).
+['classic.html', 'content.js', 'content.json'].forEach(f => {
   assert.ok(!read(f).includes('contact-heading'), 'no contact-heading left in ' + f);
   assert.ok(!read(f).includes("Let's talk"), 'no heading string left in ' + f);
 });
-assert.ok(read('index.html').includes('id="contact-sun"'), 'the block has a mount point');
-assert.ok(read('index.html').includes('contact-sun.js'), 'and the page loads the script');
+assert.ok(read('classic.html').includes('id="contact-sun"'), 'the block has a mount point');
+assert.ok(read('classic.html').includes('contact-sun.js'), 'and the page loads the script');
 
 console.log('PASS: grid shape, column order vs footer note, aria labels, sun:changed cache hook, heading removed');

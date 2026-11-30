@@ -1,9 +1,9 @@
-/* Portfolio preview modelled on the datascienceportfol.io profile layout,
+/* Home page (since 2026-11-30), modelled on the datascienceportfol.io profile layout,
    fitted to one screen (no page scroll above phone width):
    a profile card on the left (photo, name, title, links, about, skills,
    education) and all projects as small tiles on the right; only the tile column
    scrolls when there are more projects. A tile opens the full case in a dialog.
-   Used only by portfolio-preview.html; the live site (index.html) is unchanged. */
+   Used by index.html. */
 :root {
   --bg: #FCFCFC; --card: #FFFFFF; --ln: #E6E8EC; --tx: #14161A; --mu: #5F6672;
   --ac: #2747D6; --chip: #EEF1FD; --top: 56px; --pad: 20px;

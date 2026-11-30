@@ -5,7 +5,8 @@ const {readFileSync,existsSync}=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
 const dist=path.join(__dirname,'../dist');
-const html=readFileSync(path.join(dist,'index.html'),'utf8');
+// index.html is the home page; classic.html is the previous page, kept and still served.
+const html=['index.html','classic.html'].map(f=>readFileSync(path.join(dist,f),'utf8')).join('\n');
 const names=new Set();
 for(const m of html.matchAll(/\b(?:src|href)="([^"#:?]+)(?:\?[^"]*)?"/g))names.add(m[1]);
 for(const m of html.matchAll(/\bsrcset="([^"]+)"/g))for(const part of m[1].split(','))names.add(part.trim().split(/\s+/)[0]);

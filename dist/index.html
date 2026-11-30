@@ -1,256 +1,166 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <!-- Google Analytics: the Measurement ID and the room-by-room page views are in analytics.js. -->
-    <script async src="analytics.js?v=20261001-events"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+<meta charset="UTF-8" />
+<!-- Google Analytics: page views, originals, contact clicks and case reading depth are in analytics.js. -->
+<script async src="analytics.js?v=20261130-home"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jiung Moon — Data Analyst</title>
     <meta
       name="description"
       content="Jiung Moon turns business questions into structured analysis and clear answers."
     />
-    <title>Jiung Moon — Data Analyst</title>
     <link
       rel="icon"
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173344'/%3E%3Cpath d='M8 8h5v5H8zm11 0h5v5h-5zM8 19h5v5H8zm11 0h5v5h-5z' fill='%23226b88'/%3E%3Cpath d='M13 10.5h6M10.5 13v6M21.5 13v6M13 21.5h6' stroke='%23226b88' stroke-width='1.5'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="notebook.css?v=20261001-motion" />
-    <link rel="stylesheet" href="work-exhibition.css?v=20261001-motion" />
-    <!-- Two ways to move between rooms; one is on.
-         ON:  scroll mode (scroll-mode.css / scroll-mode.js, body.scroll-preview).
-         OFF: the page-turn book. Kept, not deleted. To turn it back on: uncomment
-         its three tags below, comment out the two scroll-mode tags, and remove
-         class="scroll-preview" from <body>.
-    <link rel="stylesheet" href="book-phone.css?v=20260925-glyph" /> -->
-    <link rel="stylesheet" href="scroll-mode.css?v=20261001-prepaint" />
-    <script defer src="work-exhibits.js?v=20261017-drivethru"></script>
-    <script defer src="work-preview.js?v=20261017-drivethru"></script>
-    <script defer src="content.js?v=20260924-mobile1"></script>
-    <!-- Spotify's iFrame API is NOT loaded here: book.js fetches it only when
-         someone first presses the music control, so a visitor who never asks for
-         music never contacts Spotify. The ready callback is parked here because
-         the script, once injected, can become ready at any time. -->
-    <script>
-      window.onSpotifyIframeApiReady = function (api) {
-        window.spotifyIframeApi = api;
-        if (window.onSpotifyApiCollected) window.onSpotifyApiCollected(api);
-      };
-    </script>
-    <script defer src="astronomy.browser.min.js"></script>
-    <script defer src="sun-times.js?v=20260918-data"></script>
-    <script defer src="contact-sun.js?v=20260924-mobile1"></script>
-    <script defer src="stars.js"></script>
-    <script defer src="ocean.js?v=20261001-motion"></script>
-    <!-- collection.js is off with the Collection room (see the template in #book):
-    <script defer src="collection.js?v=20260924-bar2"></script> -->
-    <!-- The page-turn book (off; see the note at the stylesheets):
-    <script defer src="book-phone.js?v=20260925-visible"></script>
-    <script defer src="book.js?v=20260925-race"></script> -->
-    <script defer src="scroll-mode.js?v=20261002-swipe"></script>
-  </head>
-  <body class="scroll-preview">
-    <!-- The 3px rule is its own fixed element, above the page-turn layer. Drawn by
-         the header it became part of each rasterised sheet and blurred for the whole
-         turn (measured 88,88,88 live against 138,151,163 in the raster), which read
-         as the top strip popping. It is identical on every page, so nothing is lost
-         by keeping it out of the snapshots. -->
-    <div class="top-rule" aria-hidden="true"></div>
-    <header class="site-header">
-      <nav class="nav shell" aria-label="Primary navigation">
-        <a class="brand" id="nav-brand" href="#hero"></a>
-        <!-- Nav links generated from content.json (nav.links). content.js sets
-             each href to #<page id>; book.js intercepts clicks on these to
-             turn to that page instead of jumping. -->
-        <div class="nav-links" id="nav-links"></div>
-      </nav>
-    </header>
-
-    <!-- Five independently scrollable sections. book.js turns a curved,
-         two-sided sheet between any pair of sections on navigation. -->
-    <div class="book" id="book">
-      <section class="hero" id="hero" aria-labelledby="hero-title">
-        <div class="hero-introduction">
-          <h1 id="hero-title"></h1>
-          <p class="hero-copy" id="hero-copy"></p>
-          <!-- The two cities. content.js renders a button per content.json hero.places
-               entry; book.js forwards clicks to ocean.js, which draws that city's real sky.
-               Hover or focus shows the city's local time and, beneath, Sun/view/phase. -->
-          <p class="hero-place" id="hero-place" role="group" aria-label="The sky right now over two cities"></p>
-          <!-- Music. The control sits directly above its card so the two read as one
-               thing; one track per phase of the sky (content.json music.tracks), swapped
-               when the phase or the city changes. The card stays collapsed until pressed,
-               and book.js only fetches Spotify's API and builds the player on that first
-               press, so a visitor who never asks for music never contacts Spotify.
-               Spotify's terms forbid altering or obscuring the player, so once open the
-               card is shown exactly as Spotify renders it. -->
-          <div class="player" id="player">
-            <button class="player-button" id="player-toggle" type="button" aria-expanded="false" aria-pressed="false" aria-label="Music (no track yet)" disabled>
-              <svg class="player-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
-              <svg class="player-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
-              <span class="player-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-            </button>
-          </div>
-          <div class="hero-music" id="hero-music" hidden>
-            <div id="spotify-embed"></div>
-          </div>
-        </div>
-
-        <div class="ocean-scene">
-          <!-- The still picture shown until the moving water (ocean.js) is ready,
-               and instead of it if WebGL is unavailable. It is the same 1920px
-               file ocean.js loads for the water, so it is downloaded once. (It
-               used to pick from a srcset up to 7680px: a 2x desktop downloaded
-               the 3840px copy too, 221 KB more, for a picture hidden once the
-               water starts.) -->
-          <img
-            class="ocean-art"
-            src="pacific-horizon-1920.jpg"
-            alt=""
-            width="7680"
-            height="2560"
-            fetchpriority="high"
-          />
-        </div>
-      </section>
-
-      <section class="work" id="work" hidden aria-labelledby="work-title">
-        <div class="shell">
-          <div class="section-heading">
-            <div>
-              <p class="section-kicker" id="work-kicker"></p>
-              <h2 id="work-title"></h2>
-            </div>
-            <p class="section-intro" id="work-intro"></p>
-          </div>
-
-          <!-- Experience and Projects, including their index and five-part
-               narratives, are generated from content.json (work.groups). -->
-          <div class="case-list" id="case-list"></div>
-        </div>
-      </section>
-
-      <section class="method" id="method" hidden aria-labelledby="method-title">
-        <div class="shell">
-          <div class="section-heading">
-            <div>
-              <p class="section-kicker" id="method-kicker"></p>
-              <h2 id="method-title"></h2>
-            </div>
-            <p class="section-intro" id="method-intro"></p>
-          </div>
-          <div class="reasoning-map">
-            <div class="signal-label"><span id="rm-signal-1"></span><span id="rm-signal-2"></span></div>
-            <div class="question-node"><small id="rm-q-kicker"></small><strong id="rm-q-text"></strong></div>
-            <div class="branch-line" aria-hidden="true"></div>
-            <div class="question-branches" id="rm-branches"></div>
-            <p class="map-caption" id="rm-caption"></p>
-            <div class="framework-node"><small id="rm-fw-kicker"></small><p id="rm-fw-text"></p></div>
-            <div class="analysis-node"><small id="rm-an-kicker"></small><p id="rm-an-text"></p><span id="rm-an-note"></span></div>
-            <div class="signal-output"><span id="rm-out-kicker"></span><strong id="rm-out-text"></strong></div>
-          </div>
-          <!-- Method principles are generated from content.json (method.principles). -->
-          <div class="method-grid" id="method-grid"></div>
-        </div>
-      </section>
-
-      <section class="about" id="about" hidden aria-labelledby="about-title">
-        <div class="shell">
-          <p class="section-kicker" id="about-kicker"></p>
-          <figure class="portrait-frame">
-            <picture>
-              <source
-                type="image/webp"
-                srcset="jiung-moon-700.webp 700w, jiung-moon-1400.webp 1400w, jiung-moon-2100.webp 2100w, jiung-moon.webp 2433w"
-                sizes="(max-width: 460px) 133vw, 700px"
-              />
-              <img
-                class="about-portrait"
-                id="about-portrait"
-                src="jiung-moon-1400.jpg"
-                srcset="jiung-moon-700.jpg 700w, jiung-moon-1400.jpg 1400w, jiung-moon-2100.jpg 2100w, jiung-moon.jpg 2433w"
-                sizes="(max-width: 460px) 133vw, 700px"
-                alt=""
-                width="2433"
-                height="1825"
-                loading="lazy"
-              />
-            </picture>
-            <figcaption class="portrait-caption" id="portrait-caption"></figcaption>
-          </figure>
-          <div class="about-layout">
-            <h2 class="about-copy" id="about-title"></h2>
-            <div>
-              <!-- Paragraphs generated from content.json (about.details). -->
-              <div id="about-details"></div>
-              <div class="education">
-                <div><strong id="edu-school"></strong><span id="edu-degree"></span></div>
-                <span id="edu-years"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Collection is turned off for now (2026-09-28). A <template> keeps the room in
-           the file but out of the page: nothing in it is shown, loaded or counted as a
-           page. To bring it back, remove the <template> wrapper, restore the script
-           tag for collection.js above, and move the Collection entry in content.json
-           from nav.disabledLinks back into nav.links. -->
-      <template id="collection-disabled">
-      <section class="art-collection" id="collection" hidden aria-labelledby="collection-title">
-        <div class="shell collection-room">
-          <header class="collection-heading">
-            <p class="section-kicker">04 / Selected artworks</p>
-            <h2 id="collection-title">Collection</h2>
-          </header>
-          <div class="collection-wall" tabindex="0" role="region" aria-label="Selected artworks — scroll horizontally">
-            <div class="collection-track">
-            <figure>
-              <picture><source type="image/webp" srcset="collection/kim-whanki.webp"><img src="collection/kim-whanki.jpg" width="377" height="468" alt="Kim Whanki, 19-VI-71 #206: concentric blue dots above an emerald-toned band." loading="lazy" decoding="async"></picture>
-              <figcaption><strong>Kim Whanki</strong><span>19-VI-71 #206</span><small>1971</small></figcaption>
-            </figure>
-            <figure>
-              <img src="collection/monet.jpg" width="675" height="1200" alt="Claude Monet, Woman with a Parasol — Madame Monet and Her Son." loading="lazy" decoding="async">
-              <figcaption><strong>Claude Monet</strong><span>Woman with a Parasol — Madame Monet and Her Son</span><small>1875</small></figcaption>
-            </figure>
-            <figure>
-              <picture><source type="image/webp" srcset="collection/seurat.webp"><img src="collection/seurat.jpg" width="1200" height="792" alt="Georges Seurat, Bathers at Asnières: figures resting beside the river." loading="lazy" decoding="async"></picture>
-              <figcaption><strong>Georges Seurat</strong><span>Bathers at Asnières</span><small>1884</small></figcaption>
-            </figure>
-            </div>
-          </div>
-          <div class="collection-bar" aria-hidden="true"><span class="collection-thumb"></span></div>
-        </div>
-      </section>
-      </template>
-
-      <footer id="contact" hidden>
-        <div class="shell">
-          <div class="footer-grid">
-            <!-- Today's sunrise and sunset for the two cities, drawn by
-                 contact-sun.js from the data sun-times.js publishes. Four numerals
-                 at rest: the columns are the cities in the same order the hero
-                 buttons and the footer note below use, the rows are sunrise then
-                 sunset, and pointing at a numeral fades in the two words that
-                 name it. -->
-            <div id="contact-sun"></div>
-            <!-- Contact links generated from content.json (contact.links). -->
-            <div class="contact-links" id="contact-links"></div>
-          </div>
-          <div class="footer-note" id="footer-note"></div>
-        </div>
-      </footer>
-      <!-- Only Home is shown until book.js takes over. Every sheet sits on top of
-           the others, so without this each one was "on screen" while the page
-           loaded and a phone fetched every picture on every page (4.7 MB at
-           first load, measured). A link straight to a page shows that page. -->
-      <script>
-        (function () {
-          var id = location.hash.slice(1).split('/')[0], page = id && document.getElementById(id);
-          if (page && page.parentNode.id === 'book' && id !== 'hero') { document.getElementById('hero').hidden = true; page.hidden = false; }
-        })();
-      </script>
+<!-- Home page since 2026-11-30, modelled on datascienceportfol.io profiles: the
+     profile on the left, every case as a tile on the right, one screen; a tile
+     opens the case in a dialog at #work/<id>. Text from content.json, pictures
+     from work-exhibits.js. The previous page is classic.html. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" />
+<link rel="stylesheet" href="home.css?v=20261130" />
+<script defer src="work-exhibits.js?v=20261017-drivethru"></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#" id="brand"></a>
+  </div>
+</header>
+<div class="page">
+  <aside class="side">
+    <div class="box profile">
+      <div class="who">
+        <img class="avatar" id="avatar" alt="" />
+        <div><h1 class="name" id="name"></h1><p class="title" id="title"></p></div>
+      </div>
+      <div class="links" id="contact"></div>
+      <section class="about" aria-labelledby="about-l"><p class="label" id="about-l">About</p><div id="about"></div></section>
+      <section aria-labelledby="skills-l"><p class="label" id="skills-l">Skills</p><div class="chips" id="skills"></div></section>
+      <section class="edu" aria-labelledby="edu-l"><p class="label" id="edu-l">Education</p><div id="edu"></div></section>
     </div>
-  </body>
+  </aside>
+  <main class="main" id="main" aria-label="Experience and projects"></main>
+</div>
+<dialog class="case" id="case" aria-labelledby="case-title"><div class="case-in" id="case-in"></div></dialog>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function svg(d) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); var p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); s.appendChild(p); return s; }
+  // Analyst skills for the profile card, when a case tag names them.
+  var CORE = ['SQL', 'Python', 'Excel', 'Tableau', 'Statistical sampling', 'A/B testing', 'Segmentation analysis', 'KPI dashboard'];
+  var LABELS = { context: 'Context', challenge: 'Challenge', contribution: 'What I did', outcome: 'Outcome', reflection: 'Reflection' };
+  var ICONS = {
+    Email: 'M3 6h18v12H3z M3 7l9 6 9-6',
+    LinkedIn: 'M4 4h16v16H4z M8 10v6 M8 7.5v.01 M12 16v-6 M12 12.5c0-1.5 1-2.5 2.2-2.5S16 11 16 12.5V16',
+    GitHub: 'M9 19c-4 1.5-4-2-6-2.5 M15 21v-3.5c0-1 .1-1.5-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.5-.6 1.2-.5 2V21'
+  };
+  var dlg = $('case');
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  // An open case has its own address, #work/<id> (the previous site's case
+  // addresses keep working, and analytics.js counts each case as a page view).
+  // Opening from a tile pushes it; closing goes back, so the browser's Back
+  // button closes the case too.
+  var cases = {}, pushed = false, syncing = false;
+  function routeId() { var m = location.hash.match(/^#\/?work\/([^/?#]+)/); return m ? decodeURIComponent(m[1]) : null; }
+  function sync() {
+    var id = routeId();
+    syncing = true;
+    if (id && cases[id]) { if (!dlg.open || dlg.dataset.id !== id) openCase(cases[id].c, cases[id].ex); }
+    else if (dlg.open) dlg.close();
+    syncing = false;
+  }
+  dlg.addEventListener('close', function () {
+    if (syncing || !routeId()) return;
+    if (pushed) { pushed = false; history.back(); }
+    else history.replaceState(null, '', location.pathname + location.search);
+  });
+  addEventListener('popstate', function () { pushed = false; sync(); });
+  addEventListener('hashchange', sync);
+
+  function start() {
+    fetch('content.json').then(function (r) { return r.json(); }).then(render).catch(function (e) {
+      document.body.insertBefore(el('p', '', 'Could not load content.json: ' + e.message), document.body.firstChild);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+
+  function render(d) {
+    var ab = d.about, ed = ab.education;
+    document.title = d.meta.title;
+    $('brand').textContent = d.hero.name;
+    $('avatar').src = 'jiung-moon-700.jpg'; $('avatar').alt = ab.portrait.alt;
+    $('name').textContent = d.hero.name;
+    $('title').textContent = d.hero.copyLines.join(' ');
+    d.contact.links.forEach(function (l) {
+      var a = el('a'); a.href = l.href; a.setAttribute('aria-label', l.label); a.title = l.label;
+      if (/^https?:/.test(l.href)) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.appendChild(svg(ICONS[l.label] || 'M5 12h14 M13 6l6 6-6 6')); $('contact').appendChild(a);
+    });
+    // The first two About paragraphs fit the one-screen card; the third (hobbies) is left out here.
+    ab.details.slice(0, 2).forEach(function (p) { $('about').appendChild(el('p', '', p)); });
+    var used = {}; d.work.groups.forEach(function (g) { g.cases.forEach(function (c) { (c.tags || []).forEach(function (t) { used[t] = true; }); }); });
+    CORE.forEach(function (t) { if (used[t]) $('skills').appendChild(el('span', 'chip', t)); });
+    $('edu').appendChild(el('b', '', ed.school)); $('edu').appendChild(el('span', '', ed.degree + ' · ' + ed.years));
+    d.work.groups.forEach(function (g) { g.cases.forEach(function (c) { $('main').appendChild(tile(c, g.title)); }); });
+    sync();
+  }
+
+  function tile(c, kind) {
+    var b = el('button', 'box tile'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
+    var ex = (window.workExhibits || {})[c.id];
+    if (ex && ex.src && ex.type !== 'video') { var im = el('img', 'thumb'); im.src = ex.src; im.alt = ''; b.appendChild(im); }
+    else b.appendChild(el('span', 'thumb none', ex && ex.type === 'video' ? '▶ Demo video' : ''));
+    var inn = el('span', 'tile-in');
+    inn.appendChild(el('span', 'kind', kind + ' · ' + c.period));
+    inn.appendChild(el('span', 'tile-title', c.title));
+    if (c.highlight) { var r = el('span', 'tile-result'); r.appendChild(el('b', '', c.highlight)); r.appendChild(document.createTextNode(c.highlightLabel || '')); inn.appendChild(r); }
+    var ch = el('span', 'chips'); (c.tags || []).forEach(function (t) { ch.appendChild(el('span', 'chip', t)); }); inn.appendChild(ch);
+    b.appendChild(inn);
+    cases[c.id] = { c: c, ex: ex };
+    b.addEventListener('click', function () {
+      if (routeId() !== c.id) { history.pushState(null, '', '#work/' + encodeURIComponent(c.id)); pushed = true; }
+      openCase(c, ex);
+    });
+    return b;
+  }
+
+  function openCase(c, ex) {
+    var box = $('case-in'); box.textContent = '';
+    var x = el('button', 'close', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', function () { dlg.close(); }); box.appendChild(x);
+    box.appendChild(el('p', 'case-meta', [c.org, c.role, c.period].filter(Boolean).join(' · ')));
+    var h = el('h2', 'case-title', c.title); h.id = 'case-title'; box.appendChild(h);
+    var ch = el('div', 'chips'); (c.tags || []).forEach(function (t) { ch.appendChild(el('span', 'chip', t)); }); box.appendChild(ch);
+    box.appendChild(el('p', 'case-sum', c.summary));
+    if (c.highlight) { var r = el('p', 'case-result'); r.appendChild(el('b', '', c.highlight)); r.appendChild(el('span', '', c.highlightLabel || '')); box.appendChild(r); }
+    var s = el('div', 'sections');
+    Object.keys(LABELS).forEach(function (k) { if (!c.sections || !c.sections[k]) return; var y = el('div'); y.appendChild(el('h4', '', LABELS[k])); y.appendChild(el('p', '', c.sections[k])); s.appendChild(y); });
+    box.appendChild(s);
+    if (ex) box.appendChild(exhibit(ex));
+    dlg.dataset.id = c.id;
+    if (!dlg.open) dlg.showModal();
+    box.scrollTop = 0;
+  }
+  function media(x) {
+    if (x.type === 'video') { var v = el('video'); v.src = x.src; v.controls = true; v.preload = 'metadata'; v.setAttribute('aria-label', x.alt || ''); return v; }
+    var i = el('img'); i.src = x.src; i.alt = x.alt || ''; if (x.width) { i.width = x.width; i.height = x.height; } return i;
+  }
+  function exhibit(x) {
+    var f = el('figure', 'exhibit'); var row = el('div', 'exhibit-media');
+    if (x.src) row.appendChild(media(x)); if (x.secondary && x.secondary.src) row.appendChild(media(x.secondary)); f.appendChild(row);
+    if (x.caption) f.appendChild(el('figcaption', '', x.caption + (x.note ? ' — ' + x.note : '')));
+    var links = el('div', 'exhibit-links');
+    if (x.embed) { var a = el('a', 'original-link', (x.embedType === 'tableau' ? 'Open live dashboard' : 'Open live version') + ' ↗'); a.href = x.embed; a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a); }
+    if (x.link) { var b = el('a', 'original-link', (x.label || 'Open original') + ' ↗'); b.href = x.link; b.target = '_blank'; b.rel = 'noopener'; links.appendChild(b); }
+    if (links.childNodes.length) f.appendChild(links);
+    return f;
+  }
+})();
+</script>
+</body>
 </html>

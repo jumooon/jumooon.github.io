@@ -1,5 +1,14 @@
 # Portfolio page-turn handoff — 2026-09-16
 
+## 2026-11-30 — Card-grid portfolio preview (not on the live page)
+
+- Direction the user chose: the datascienceportfol.io profile layout, with every project as a card, fitted to one desktop screen. Live index.html is unchanged.
+- dist/portfolio-preview.html + dist/portfolio-preview.css: light page, Inter. Left: profile card (photo, name, title, Email/LinkedIn/GitHub icons, the first two About paragraphs, 8 analyst skills picked from the case tags, education). Right: the 7 cases as tiles in a 4x2 grid (thumbnail from work-exhibits.js, group + period, title, highlight, tags); a tile opens the full case in a <dialog> (summary, five sections, exhibit, original links).
+- From 1100x700 up the page is exactly one screen (checked 1440x900 and 1280x760: no page scroll, no clipped tile text). Smaller screens fall back to a scrolling page.
+- Text from content.json, pictures from work-exhibits.js; no analytics; noindex. No Resume button (removed at the user's request).
+- An earlier neon preview from the same day was deleted at the user's request.
+- 15/15 tests. Not committed or pushed. Both files are in dist/, so a push would publish them at /portfolio-preview.html.
+
 ## 2026-10-17 — Work: Marketing Mix Modeling turned off
 
 - User: turn off Projects 02 and move the later numbers up. content.json: the `marketing` case moved from `work.groups[projects].cases` to a new `disabledCases` list in the same group, with a restore note. work-preview.js reads only `cases`, so it is not shown, numbered, counted in the Work index, or reachable at #work/marketing. Its exhibit entry (work-exhibits.js), CSS and files are unchanged.

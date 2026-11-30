@@ -2,7 +2,7 @@
 
 ## 2026-11-30 — Home page: headline, no top bar, full rows, "View case"
 
-- Profile card: a one-line headline under the name, from meta.description without the name ("Turns business questions into structured analysis and clear answers.").
+- Profile card: a one-line headline under the name, from content.json hero.pitch (user's line: "I see data analysis as risk management."). meta.description is unchanged.
 - The top bar is gone (it only repeated the name); --top is 0.
 - On screens 1200px and wider each group has one column per case (at most 4), so Experience (3) fills its row.
 - Each tile ends with "View case →".

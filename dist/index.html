@@ -92,9 +92,8 @@
     $('avatar').src = 'jiung-moon-700.jpg'; $('avatar').alt = ab.portrait.alt;
     $('name').textContent = d.hero.name;
     $('title').textContent = d.hero.copyLines.join(' ');
-    // meta.description reads "<name> turns business questions into ..."; shown without the name.
-    var pitch = d.meta.description.replace(d.hero.name + ' ', '');
-    $('pitch').textContent = pitch.charAt(0).toUpperCase() + pitch.slice(1);
+    // The one-line headline under the name (content.json hero.pitch).
+    $('pitch').textContent = d.hero.pitch;
     d.contact.links.forEach(function (l) {
       var a = el('a'); a.href = l.href; a.setAttribute('aria-label', l.label); a.title = l.label;
       if (/^https?:/.test(l.href)) { a.target = '_blank'; a.rel = 'noopener'; }
